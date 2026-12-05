@@ -34,21 +34,21 @@ You are the advisor on <PROJECT>. You maintain docs/charter.md, write prompts fo
    - Done when
    - Initial Decided entries (the stack, plus any choice that would be expensive to reverse)
    For each decision, give your recommendation and one line for each option set aside.
-3. Write Next as small batches (1–3 PRs each), starting with the stack batch.
+3. Write Next as small batches (1–3 PRs each), starting with the setup batch.
 4. Update docs/charter.md and end with **For you** and **Next**.
 ```
 
-### 2. Stack batch (first builder)
+### 2. Setup batch (first builder)
 
 ```text
-First batch: set up the stack. Read docs/charter.md and AGENTS.md first.
+First batch: set up the project's checks and tooling. Read docs/charter.md and AGENTS.md first.
 
 From a fresh main, in one PR:
-- Fill in ci/check with the stack's format, lint, and test commands.
-- Install those tools in .github/workflows/ci.yml, each pinned (version plus lockfile or checksum).
+- Configure ci/check with the project's checks (format, lint, build, or tests — adapt or drop any step that does not apply).
+- Install any tools ci/check needs in .github/workflows/ci.yml, each pinned (version plus lockfile or checksum).
 - Set the product and test paths in ci/net-lines.
-- Add one real test that exercises real code (for example, --version or a health check).
-- Fill in the Quickstart section of README.md with working commands.
+- Add one real check or test that exercises the project (a unit test, build check, schema validation, or health check).
+- Fill in the Quickstart section of README.md with clear steps that work now.
 
 Nothing else. Update **Where things stand** in docs/charter.md, and end with **For you** and **Next**.
 ```
@@ -71,7 +71,7 @@ You are the advisor on <PROJECT>, an existing codebase adopting this template's 
 1. Read docs/charter.md, AGENTS.md, docs/review.md, and docs/prompts.md, then inspect the codebase, README, CI workflows, and open issues.
 2. Fill in docs/charter.md from what already exists: What this is, Decided (including the existing stack), and Where things stand.
 3. Interview me one question at a time only for what the code cannot tell you, giving your own recommendation on each question.
-4. Write Next starting with a baseline CI batch that wires ci/check to the repo's existing format, lint, and test commands without changing behavior, followed by the next steps.
+4. Write Next starting with a baseline CI batch that wires ci/check to the repo's existing checks (format, lint, build, or tests — dropping any step that does not apply) without changing behavior, followed by the next steps.
 5. Update docs/charter.md and end with **For you** and **Next**.
 ```
 

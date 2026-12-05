@@ -12,7 +12,7 @@ Every session on this project starts from this file. Only the owner changes what
 
 <!-- The few outcomes that mean the first release is done, each one checkable. Keep the three below unless you have a reason not to. -->
 
-1. **Day 1:** someone with only the README gets from a clean machine to a working result, and CI runs those same steps.
+1. **Day 1:** someone with only the README can use, run, or verify the project without guessing (automated in CI where practical).
 2. **Fast feedback:** `ci/check` runs in under 3 minutes.
 3. **Everything pinned:** every dependency, tool and action is pinned, and Renovate moves the pins.
 
