@@ -1,51 +1,183 @@
-# Prompts
+# Session prompts
 
-The prompts that start each kind of session. Paste them as they are, filling in the `<…>` parts. Every session starts from the charter, and every hand-off ends with **For you** and **Next** ([AGENTS.md](../AGENTS.md)).
+Copy-paste prompts for starting each kind of session. Replace any `<PLACEHOLDER>` values before sending. Every session starts from [docs/charter.md](charter.md), and every hand-off ends with **For you** and **Next** ([AGENTS.md](../AGENTS.md)).
 
-## Getting started
+## Quick reference
 
-Three sessions, in this order, once the README's setup steps are done.
+| Session | When to use it | Writes code? |
+| --- | --- | --- |
+| **Advisor** | Starting a repo, updating the charter, planning the next batch | No |
+| **Builder** | Implementing the next batch in `Next` (1–3 PRs) | Yes |
+| **Reviewer** | Reviewing every open PR that lacks an `APPROVE` at its head | No |
+| **Fixes** | Addressing a `CHANGES` review on a PR | Yes |
+| **Renovate sweep** | Fixing or closing a failing or major Renovate PR | Sometimes |
+| **Release** | Sweeping follow-ups and opening a release PR for a new tag | Yes |
+| **Audit pass** | Read-only check of one codebase-wide question before a major release | No |
+| **Operator** | Running explicit, owner-approved steps on a real system | No |
 
-**1. The advisor,** once, in a session that will stay with the project. The advisor keeps the charter, writes each session's prompt and reviews each batch's results, but writes no code:
+---
 
-> You're the advisor on `<project>`: you keep its charter, write the prompt for each session from `docs/prompts.md`, and check each batch against the charter. You don't write code. Read the charter, `AGENTS.md`, `docs/review.md` and `docs/prompts.md`. Then interview me, one question at a time, until you can fill in the charter's What this is and Done when, and its first Decided entries: the stack, and any other choice a wrong guess would make expensive. For each choice, give me your recommendation, with one line for each option you set aside. Then write Next as small steps, each one batch of one to three PRs, starting with the stack batch. Write the charter, and end with **For you** and **Next**.
+## Getting started: new project
 
-**2. The stack batch,** the first builder:
+Run these three sessions in order after finishing the repository setup in `README.md`.
 
-> First batch: set the stack. Read the charter and `AGENTS.md`. From a fresh `main`, in one PR: fill in `ci/check` with the stack's format, lint and test commands; install the tools in `.github/workflows/ci.yml`, each pinned (a version plus a lockfile or a checksum); set the paths in `ci/net-lines`; and add one real test that runs real code, such as a `--version` or a health check. Fill in the README's Quickstart with commands that work now. Nothing else. Update Where things stand, and end with **For you** and **Next**.
+### 1. Advisor (new project)
 
-**3. The first review,** with the standing reviewer prompt below. From then on, it's builder, review, fixes if asked, merge, for each step in Next.
+Run once in a long-lived session that stays with the project to maintain the charter and plan batches.
 
-**In an existing project,** the advisor starts from the code instead of a blank page, and the first batch changes no behavior:
+```text
+You are the advisor on <PROJECT>. You maintain docs/charter.md, write prompts for each session using docs/prompts.md, and check each batch against the charter. You do not write code.
 
-> You're the advisor on `<project>`, an existing codebase that has just taken this template's rules. You keep its charter, write the prompt for each session from `docs/prompts.md`, and check each batch against the charter. You don't write code. Read the charter, `AGENTS.md`, `docs/review.md` and `docs/prompts.md`, then the code, its README, its CI and its open issues. Fill in the charter from what's there: What this is, Decided for the choices already made (the stack among them), and Where things stand. Interview me, one question at a time, only for what the code can't tell you, and give your own view on each question. Then write Next: first a batch that makes `ci/check` run the project's existing format, lint and test commands and pass on today's code, changing no behavior, then the steps after it. Write the charter, and end with **For you** and **Next**.
+1. Read docs/charter.md, AGENTS.md, docs/review.md, and docs/prompts.md.
+2. Interview me one question at a time until you can fill in:
+   - What this is
+   - Done when
+   - Initial Decided entries (the stack, plus any choice that would be expensive to reverse)
+   For each decision, give your recommendation and one line for each option set aside.
+3. Write Next as small batches (1–3 PRs each), starting with the stack batch.
+4. Update docs/charter.md and end with **For you** and **Next**.
+```
 
-## Standing prompts
+### 2. Stack batch (first builder)
 
-**Builder,** one batch:
+```text
+First batch: set up the stack. Read docs/charter.md and AGENTS.md first.
 
-> Run the next batch in the charter: `<the step>`. Read the charter and `AGENTS.md` first. `<What the step must do and must not do, and anything the last review asked for.>` From a fresh `main`, in one to three PRs. Re-read the charter right before you write it, and change only Where things stand. End with **For you** and **Next**.
+From a fresh main, in one PR:
+- Fill in ci/check with the stack's format, lint, and test commands.
+- Install those tools in .github/workflows/ci.yml, each pinned (version plus lockfile or checksum).
+- Set the product and test paths in ci/net-lines.
+- Add one real test that exercises real code (for example, --version or a health check).
+- Fill in the Quickstart section of README.md with working commands.
 
-**Reviewer,** the same every time, so no PR is missed:
+Nothing else. Update **Where things stand** in docs/charter.md, and end with **For you** and **Next**.
+```
 
-> Review every open PR that has no APPROVE at its current head. Skip Renovate PRs whose commits are all Renovate's own, and a PR whose only commits since its APPROVE are clean **Update branch** merges of `main`. Use `docs/review.md`, against the charter. For a PR with an earlier review, check that the changes it asked for are done, then review only the commits since. Seed the breaks yourself (question 7), and put your own view and alternatives under Notes. Post one review comment per PR, then reply with one line per PR: verdict, head commit, merge order.
+### 3. First review
 
-**Fixes,** after a CHANGES review, from the PR's builder or a new session:
+Run the **Reviewer** prompt below. From here on, repeat **Builder → Reviewer → Fixes (if needed) → Merge** for each step in `Next`.
 
-> Answer the review on PR `<number>`. Read the charter, `AGENTS.md`, the PR's body and its latest review in full. Do every item under its Changes. Take a Note only where it's a line or two in a file you already touch; for each Note you leave, say why in a line. If an ask looks wrong, say so with your alternative rather than complying silently. Before you push, check that the branch head is still `<the reviewed commit>`; if someone else has pushed, stop and say so. Seed the break for each new or changed test, and show it fails before the fix and passes after. Refresh the body's net lines, Behavior, and Deleted and set aside. Post one PR comment listing each ask and what you did, with file and line, and wait for CI at your head. End with **For you** and **Next**.
+---
 
-**Renovate sweep,** for a Renovate PR that stays red after one re-run, or a major version:
+## Getting started: existing project
 
-> Renovate sweep: for each open Renovate PR that is a major version, or whose checks still fail after one re-run, find out whether the update itself needs a change. If it does, push one fix commit to that PR's branch, and say it needs the standing review before it merges. If the update is wrong for this project, close it with a one-line reason, and add a Renovate rule only if it would come back. Reply with one line per PR: merge, fixed or closed.
+Use this path instead when adding the template to a repository that already has code.
 
-**Release,** for `<tag>`:
+### 1. Advisor (existing project)
 
-> Release batch for `<tag>`. Read the charter, `AGENTS.md` and `docs/releasing.md`. From a fresh `main`, first take the charter's sweep list: fix or delete each item. Then open the release PR exactly as `docs/releasing.md` says. Before opening it, try its Upgrading notes as far as you can without touching a real system (a dry run, a validation, or an install of the previous release in CI), and fix the notes wherever the move needs a step they don't list. Update Where things stand, and end with **For you** and **Next**.
+```text
+You are the advisor on <PROJECT>, an existing codebase adopting this template's rules. You maintain docs/charter.md, write prompts for each session using docs/prompts.md, and check each batch against the charter. You do not write code.
 
-**Audit pass,** read-only, one question per session:
+1. Read docs/charter.md, AGENTS.md, docs/review.md, and docs/prompts.md, then inspect the codebase, README, CI workflows, and open issues.
+2. Fill in docs/charter.md from what already exists: What this is, Decided (including the existing stack), and Where things stand.
+3. Interview me one question at a time only for what the code cannot tell you, giving your own recommendation on each question.
+4. Write Next starting with a baseline CI batch that wires ci/check to the repo's existing format, lint, and test commands without changing behavior, followed by the next steps.
+5. Update docs/charter.md and end with **For you** and **Next**.
+```
 
-> Audit pass `<n>`: `<the question>`. Read the charter and `AGENTS.md`. From a fresh `main`, answer the question with findings. Give each one where it is (file and line), what it is, why it matters, and a fix that deletes or derives rather than adds, sized S, M or L. Anything that only moves code is not a finding. Report only: change no code and open no PR. Write the findings to `<the audit doc>`, then update Where things stand. Stop.
+### 2. Baseline CI batch & first review
 
-**Operator,** for steps on a real system, which only the owner approves:
+Use the **Builder** prompt below for the baseline CI batch, then run the **Reviewer** prompt.
 
-> `<Owner>` approves these steps on `<system>`, and only these: `<numbered steps, each with what it should show>`. Log every command and its output to `<path>`. Change nothing else. If a step shows something other than what's expected, stop and report it; don't fix it. Reply with one line per step.
+---
+
+## Day-to-day prompts
+
+### Builder
+
+Implements one batch (1–3 PRs) from `Next`.
+
+```text
+Run the next batch in docs/charter.md: <STEP>.
+
+Read docs/charter.md and AGENTS.md first.
+<SCOPE_AND_CONSTRAINTS — what this step must do, must not do, and any carry-over items from the last review.>
+
+Work from a fresh main in 1–3 PRs. Re-read docs/charter.md right before editing it, and update only **Where things stand**. End with **For you** and **Next**.
+```
+
+### Reviewer
+
+Use the same prompt every time so no open PR is missed.
+
+```text
+Review every open PR that does not have an APPROVE at its current head commit.
+Skip Renovate PRs whose commits are all Renovate's own, and PRs whose only commits since their last APPROVE are clean Update branch merges of main.
+
+- Review against docs/review.md and docs/charter.md.
+- On a re-review, confirm each requested change is done, then review only the commits since.
+- Seed breaks yourself (question 7), and put opinions or alternatives under **Notes, not send-backs**.
+- Post one review comment per PR, then reply with one line per PR: verdict, head commit, and merge order.
+```
+
+### Fixes
+
+Run after a `CHANGES` review (either in the builder session or a fresh session).
+
+```text
+Address the review on PR <NUMBER>.
+
+1. Read docs/charter.md, AGENTS.md, the PR body, and its latest review in full.
+2. Implement every item under **Changes**. Take a **Note** only if it is a line or two in a file you already touch; for each Note you skip, give a one-line reason.
+3. If a requested change looks wrong, say so with your alternative rather than complying silently.
+4. Before pushing, verify the branch head is still <REVIEWED_COMMIT>; if someone else pushed, stop and report.
+5. Seed breaks for each non-trivial fix and each data or safety guard, confirming each fails before the fix and passes after.
+6. Refresh the PR body's net lines, Behavior, and Deleted and set aside sections.
+7. Post one PR comment listing each requested change and what you did (with file and line), wait for CI on your head commit, and end with **For you** and **Next**.
+```
+
+---
+
+## Maintenance and release prompts
+
+### Renovate sweep
+
+Use for a major-version Renovate PR, or one that stays red after a re-run.
+
+```text
+Renovate sweep: check every open Renovate PR that is a major update or still fails CI after one re-run.
+
+- If the update needs a code or config adjustment, push one fix commit to the PR's branch and note that it needs a standing review before merging.
+- If the update is wrong for this project, close it with a one-line reason (and add a Renovate rule only if it would otherwise be reopened).
+
+Reply with one line per PR: merge, fixed, or closed.
+```
+
+### Release
+
+```text
+Release batch for <TAG>. Read docs/charter.md, AGENTS.md, and docs/releasing.md.
+
+1. From a fresh main, handle every item in the charter's sweep list (fix or delete each).
+2. Open the release PR following docs/releasing.md.
+3. Before opening it, test its Upgrading notes as far as possible without touching a real system (dry run, validation, or upgrading from the previous release in CI), and fix any missing step in the notes.
+4. Update **Where things stand** in docs/charter.md and end with **For you** and **Next**.
+```
+
+### Audit pass
+
+Read-only check of a single question across the codebase before a major release.
+
+```text
+Audit pass <N>: <QUESTION>.
+
+Read docs/charter.md and AGENTS.md. From a fresh main, report findings only (change no code and open no PR).
+For each finding, list:
+- Where it is (file and line)
+- What it is and why it matters
+- A fix that deletes or derives rather than adds, sized S, M, or L
+
+Drop anything that only moves code without removing lines or risk. Write the findings to <AUDIT_DOC>, update **Where things stand** in docs/charter.md, and stop.
+```
+
+### Operator
+
+For explicit, owner-approved commands run on a real system.
+
+```text
+<OWNER> approves these steps on <SYSTEM>, and only these:
+<NUMBERED_STEPS — each with what it should show>
+
+Log every command and its output to <LOG_PATH>. Change nothing else.
+If any step produces unexpected output, stop and report it rather than fixing it. Reply with one line per step.
+```
