@@ -8,7 +8,7 @@ For a session that didn't build the PR. Read [the charter](charter.md), then [AG
 4. **Guessing.** Does it match by name, prefix or shape where it could read the real thing, or guess where it could refuse?
 5. **Control.** Does it refuse something where going on would break nothing and could be undone?
 6. **Text tests.** Does a new or changed test check wording, file names, config shape or CI layout instead of behavior?
-7. **Vacuous tests.** Undo each fix or guard the PR adds, one at a time: does every test still pass? Name the breaks you seeded and what failed.
+7. **Vacuous tests.** Undo each non-trivial fix and each data or safety guard the PR adds, one at a time: does every test still pass? Name the breaks you seeded and what failed.
 8. **Gate moved.** Does it change a required check, the CI job layout, a time limit, or what a check covers?
 9. **Speculative.** Does it build for a user, feature or scale that doesn't exist yet and isn't planned in Next?
 10. **Behavior.** Does a test's expected result, an output, a flag or an API change without the PR's Behavior section listing it?

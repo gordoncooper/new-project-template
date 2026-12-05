@@ -42,6 +42,7 @@ A gate is a required check, the CI job layout, a time limit, or what a check cov
 - **Only the main agent writes.** Subagents may search, read and review.
 - **Prove it where it runs.** A change to what runs on a host or deployment is run on the charter's test system, where there is one, before the PR opens. The PR says what ran, at which commit, and what it printed.
 - **Before pushing,** run `bash ci/check`. CI at the head commit is the record. After two failures on the same problem, stop and report.
+- **Step back when fighting it.** If a fix is growing workarounds or burning time on a minor detail, stop forcing it: rethink the approach, simplify, or ask before churning.
 - **Before calling it ready,** read the whole diff for leftovers: debug output, commented-out code, TODOs, personal values. Retitle the PR to what landed. From then on its scope is frozen, and new ideas go to a follow-up.
 - **Another session reviews** each PR with [docs/review.md](docs/review.md). The owner merges on green CI and an APPROVE.
 
