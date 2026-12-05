@@ -38,10 +38,10 @@ These are the tests a choice must pass; [AGENTS.md](../AGENTS.md) has how code i
 ## How the work runs
 
 - **Sessions start from [prompts.md](prompts.md).** The owner, or the advisor, starts each builder session with one batch of the current step ([AGENTS.md](../AGENTS.md), Workflow), then a review session with the standing reviewer prompt, then a fix session for any CHANGES. Renovate PRs are handled between batches, not during one.
-- **One batch open at a time.** Before starting the next session, confirm the last one has finished: its run is over, nothing has been pushed for 15 minutes, and CI is done. Never assume.
+- **One batch open at a time.** Before starting the next session, confirm the previous session has finished and CI is done (for unattended runs, also verify nothing has been pushed in the last 15 minutes). Never assume.
 - **The test system:** <!-- the deployment agents may use, and what they may run on it; or delete this line -->.
 - **Renovate:** patches, digests and pins merge themselves overnight once every check is green. Minors and majors wait for the owner, who clicks **Update branch** and merges each one on green. One that stays red after a re-run goes to the Renovate sweep.
-- **Follow-ups are tagged with where they land:** a step in Next, their own named trigger, or the sweep. Before each release, one batch takes the sweep list and fixes or deletes each item. If the list passes 10, the next batch is the sweep.
+- **Follow-ups are tagged with where they land:** a step in Next, their own named trigger, or the sweep (the small cleanup backlog). Before each release, one batch takes the sweep list and fixes or deletes each item. If the list passes 10, the next batch is the sweep.
 - **Releases:** only a release PR leads to a tag ([releasing.md](releasing.md)).
 - **Audits,** before a major release: one session per question (does the code guess? does each switch work both ways? what's left over?). An audit reports and fixes nothing. The owner picks which findings to fix. A finding that only moves code, without removing lines or risk, is dropped.
 - **Size is measured one way:** <!-- the commands, e.g. test lines: git ls-files 'tests/*' | xargs cat | wc -l; doc words: git ls-files '*.md' | xargs cat | wc -w -->. Targets go under Watch, and growth needs a reason.
