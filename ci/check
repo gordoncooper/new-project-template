@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The one check. CI runs exactly this, and so does everyone before pushing.
-# Fill in the three steps for your stack. Until then each one fails, so the project
-# can't start without a formatter, a linter and tests.
+# Configure these steps for your project (adapt or remove any step that doesn't apply,
+# e.g., a docs or config repo may only need lint and validation). Until configured, each
+# step fails so the project can't start with an empty green check.
 # Put one command per line in each step: set -e stops at the first one that fails.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."

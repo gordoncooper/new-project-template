@@ -6,7 +6,7 @@ One short paragraph explaining what this project is, who it's for, and what it d
 
 ## Quickstart
 
-The fewest commands needed to go from a clean machine to a working result. CI runs these same commands so they cannot drift.
+The fewest steps to use, run, or verify this project. Automate them in CI where practical so they cannot drift.
 
 ## Working on this repository
 
@@ -46,7 +46,7 @@ This repository provides language-agnostic rules, CI checks, and agent workflows
 Use the prompts under **Getting started: new project** in [docs/prompts.md](docs/prompts.md):
 
 1. **Advisor** — interviews you and fills in `docs/charter.md`.
-2. **Stack batch (first builder)** — installs your stack's pinned tools in `.github/workflows/ci.yml`, fills in `ci/check` and `ci/net-lines` (both fail loudly until configured), adds one real test, and writes the `README.md` Quickstart.
+2. **Setup batch (first builder)** — installs any pinned tools in `.github/workflows/ci.yml`, configures `ci/check` and `ci/net-lines` (both fail loudly until configured), adds one real check or test, and writes the `README.md` Quickstart.
 3. **Reviewer** — reviews the stack PR before you merge.
 
 Once merged, replace the top of this `README.md` with your project's details and delete everything below the `---` divider.
