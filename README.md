@@ -1,73 +1,88 @@
 # Project name
 
-One paragraph: what this is, who it's for, and what it does for them.
+> **Template:** Replace this section with your project's details, and delete everything below the divider once setup is complete.
+
+One short paragraph explaining what this project is, who it's for, and what it does.
 
 ## Quickstart
 
-The fewest commands that take a clean machine to a working result. CI runs these same commands, so they can't drift.
+The fewest commands needed to go from a clean machine to a working result. CI runs these same commands so they cannot drift.
 
-## Working on it
+## Working on this repository
 
-- [docs/charter.md](docs/charter.md): what this project is, what's decided, and where it stands.
-- [AGENTS.md](AGENTS.md): how anyone, a person or an agent, changes the code.
-- [docs/review.md](docs/review.md): how a pull request is reviewed.
-- [docs/prompts.md](docs/prompts.md): the prompts that start each kind of session.
-- [docs/releasing.md](docs/releasing.md): how a release is cut.
+- [docs/charter.md](docs/charter.md) — project scope, decisions, and current status
+- [AGENTS.md](AGENTS.md) — coding standards, hard stops, and PR workflow for humans and agents
+- [docs/review.md](docs/review.md) — pull request review checklist
+- [docs/prompts.md](docs/prompts.md) — copy-paste prompts for each session type
+- [docs/releasing.md](docs/releasing.md) — release and tagging process
 
 Before pushing, run `bash ci/check`. CI runs the same script.
 
 ## License
 
-Name the license here, with its text in `LICENSE`.
+State the license here and place its full text in `LICENSE`.
 
 ---
 
-## Starting a project from this template
+# Using this template
 
-Delete this section once the steps are done.
+This repository provides language-agnostic rules, CI checks, and agent workflows for **long-lived repositories meant to stay clean under multi-agent development** (not throwaway prototypes). It contains no application code and assumes no specific stack.
 
-This template is a blank repository's first commit, or an existing one's next: the rules, checks and templates that keep a codebase clean. It holds no code and assumes no language. It is built for long-lived repositories meant to stay clean under multi-agent work, not throwaway prototypes.
+## Option 1: Start a new project
 
-1. **Create your repository** with **Use this template** on GitHub, then clone it.
-2. **Fill in the blanks:**
-   - this README: the name, the paragraph and the Quickstart;
-   - `docs/charter.md`: What this is, and Done when;
-   - `ci/check`: your stack's format, lint and test commands (it fails until you do);
-   - `ci/net-lines`: your product and test paths (it fails until a product path exists);
-   - `renovate.json`: your time zone;
-   - a `LICENSE` file.
-3. **Set the repository up on GitHub:**
-   - a ruleset on `main`: changes only through pull requests, the `ci` check required, branches up to date before merging, no force-pushes or deletion;
-   - one merge method (merge commits keep each PR's reviewed commits);
-   - auto-merge off, since Renovate merges its own PRs;
-   - private vulnerability reporting on (Security tab), and secret scanning with push protection where your plan has it;
-   - the Renovate app installed on the repository.
-4. **Start the sessions** in [docs/prompts.md](docs/prompts.md), Getting started: the advisor fills in the charter with you, then the first builder sets the stack. That first PR holds your stack's tools, pinned, in `ci/check` and the workflow, with one real test, and nothing else.
+### 1. Create and configure the repository
 
-### Adding it to an existing project
+1. Click **Use this template** on GitHub, then clone your new repository.
+2. Add a `LICENSE` file and set your timezone in `renovate.json`.
+3. Configure GitHub repository settings:
+   - **Ruleset on `main`:** require pull requests, require the `ci` status check, require branches to be up to date before merging, and block force-pushes and branch deletion.
+   - **Merge method:** enable one merge method (merge commits preserve each PR's reviewed commits).
+   - **Auto-merge:** keep GitHub auto-merge **off** (Renovate merges its own overnight patch/pin PRs).
+   - **Security:** enable private vulnerability reporting (**Security** tab) and secret scanning with push protection where available.
+   - **Renovate:** install the Renovate GitHub app on the repository.
 
-The same template works in a repository that already has code. The rules apply to what each PR touches from then on; the code isn't rewritten to match them.
+### 2. Run the initial setup sessions
 
-1. **Copy its files in without overwriting** (excluding `.git`): clone this repository, then `rsync -a --ignore-existing --exclude=.git new-project-template/ <repo>/`. Where a file already exists (this README, `.gitignore`, a CI workflow), keep yours and add what the template's version guards against, from the table below.
-2. **Set the repository up** as in step 3 above. If `main` already has required checks, add `ci` beside them in its own `Gate: …` PR.
-3. **Start with the advisor's existing-project prompt** in [docs/prompts.md](docs/prompts.md), Getting started. It fills in the charter from the code. Its first batch makes `ci/check` run your existing commands and pass on today's code, changing no behavior. Any check that can't pass yet is listed under Watch with its reason, not skipped silently.
+Use the prompts under **Getting started: new project** in [docs/prompts.md](docs/prompts.md):
 
-Using a coding agent other than Claude Code? Add its deny list beside `.claude/settings.json`, saying the same things, and change both in one PR.
+1. **Advisor** — interviews you and fills in `docs/charter.md`.
+2. **Stack batch (first builder)** — installs your stack's pinned tools in `.github/workflows/ci.yml`, fills in `ci/check` and `ci/net-lines` (both fail loudly until configured), adds one real test, and writes the `README.md` Quickstart.
+3. **Reviewer** — reviews the stack PR before you merge.
 
-Keep the charter in one place: here in `docs/charter.md`, where each batch updates Where things stand in its own last PR, or as an external planning doc if you keep plans out of the repository (then point the links in AGENTS.md and `docs/review.md` at it). Not both.
+Once merged, replace the top of this `README.md` with your project's details and delete everything below the `---` divider.
 
-### What each file guards against
+## Option 2: Add to an existing project
 
-| File | What it keeps from going wrong |
+The rules apply to every PR going forward; existing code is not rewritten upfront.
+
+1. **Copy files without overwriting** (excluding `.git`):
+
+   ```bash
+   git clone <template-repo-url> new-project-template
+   rsync -a --ignore-existing --exclude=.git new-project-template/ <your-repo>/
+   ```
+
+   For files you already have (`README.md`, `.gitignore`, CI workflows), keep yours and merge in the safeguards from the table below.
+2. **Apply the GitHub settings** from Option 1, Step 1. If `main` already requires other checks, add `ci` beside them in its own `Gate: …` PR.
+3. **Run the existing-project setup sessions** in [docs/prompts.md](docs/prompts.md). The advisor fills in `docs/charter.md` from your current codebase, and the first builder wires `ci/check` to your existing commands without changing behavior. Any check that does not pass yet goes under **Watch** with its reason rather than being skipped silently.
+
+## Customization
+
+- **Other coding agents:** If you use an agent other than Claude Code, add its deny list alongside `.claude/settings.json` with the same rules, and keep both updated in the same PR.
+- **Charter location:** Keep the charter in one place only — either in `docs/charter.md` (updated at the end of each batch) or in an external planning doc (updating the links in `AGENTS.md` and `docs/review.md`). Never keep two copies.
+
+## What each file guards against
+
+| File | What it prevents |
 | --- | --- |
-| `AGENTS.md`, `CLAUDE.md` | Each session inventing its own rules; an agent merging, tagging or touching a secret; agents that comply silently instead of saying what they'd do |
-| `docs/charter.md` | Decisions re-argued in every session; work drifting from the goal; follow-ups lost |
-| `docs/review.md` | The builder grading its own work; growth, guessing, needless refusals and second copies slipping in; tests that pass whatever the code does |
-| `docs/prompts.md` | Each session started a little differently, so steps get skipped |
-| `.github/pull_request_template.md`, `ci/net-lines` | Unexplained growth; behavior changing without anyone saying so |
-| `ci/check`, `.github/workflows/ci.yml` | Checks that differ between a laptop and CI; a secret committed, even one deleted later |
-| `renovate.json` | Pins going stale, or dependencies changing under you unpinned |
-| `.claude/settings.json` | An agent merging, force-pushing or reading a credential by accident |
-| `CHANGELOG.md`, `docs/releasing.md` | Releases nobody can upgrade to safely; tags that move |
-| `.editorconfig`, `.gitattributes`, `.gitignore` | Whitespace and line-ending noise in diffs; secrets and local files committed |
-| `SECURITY.md` | Vulnerabilities reported in public |
+| `AGENTS.md`, `CLAUDE.md` | Sessions inventing their own rules; agents merging, tagging, or touching secrets; silent compliance instead of clear opinions |
+| `docs/charter.md` | Re-arguing settled decisions; scope drift; lost follow-ups |
+| `docs/review.md` | Builders grading their own work; unexplained growth, guessing, needless refusals, duplicate sources of truth, and vacuous tests |
+| `docs/prompts.md` | Inconsistent session starts and skipped steps |
+| `.github/pull_request_template.md`, `ci/net-lines` | Unexplained code growth and undocumented behavior changes |
+| `ci/check`, `.github/workflows/ci.yml` | Local-vs-CI check drift; committed secrets (even ones deleted in a later commit) |
+| `renovate.json` | Stale pins or unpinned dependency drift |
+| `.claude/settings.json` | Accidental merges, force-pushes, or credential reads |
+| `CHANGELOG.md`, `docs/releasing.md` | Unsafe upgrades and moving release tags |
+| `.editorconfig`, `.gitattributes`, `.gitignore` | Line-ending/whitespace noise in diffs; committed local files or secrets |
+| `SECURITY.md` | Security vulnerabilities disclosed in public issues |
