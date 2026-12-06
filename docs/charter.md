@@ -37,8 +37,10 @@ These are the tests a choice must pass; [AGENTS.md](../AGENTS.md) has how code i
 
 ## How the work runs
 
-- **Sessions start from [prompts.md](prompts.md).** The owner, or the advisor, starts each builder session with one batch of the current step ([AGENTS.md](../AGENTS.md), Workflow), then a review session with the standing reviewer prompt, then a fix session for any CHANGES. Renovate PRs are handled between batches, not during one.
+- **Sessions start from [prompts.md](prompts.md).** The owner, or the advisor, starts each builder session with one batch of the current step ([AGENTS.md](../AGENTS.md), Workflow), then a review session with the standing reviewer prompt, then a fix session for any CHANGES. A fix of a few lines that does exactly what was asked is re-checked by the advisor or the owner; a larger one gets a review session. Renovate PRs are handled between batches, not during one.
 - **One batch open at a time.** Before starting the next session, confirm the previous session has finished and CI is done (for unattended runs, also verify nothing has been pushed in the last 15 minutes). Never assume.
+- **`main` stays green.** After each merge, check `main`'s own CI run, not only the PR's. A PR's run tests a merge commit, so a test that depends on the branch it runs on can pass on every PR and fail on `main`.
+- **Spend where it counts.** If your tools let you choose a model, use the strongest for builders, the first review of a code PR and fixes that change code, and a lighter one for re-checks, description-only fixes and release PRs. When unsure, the stronger one. Never trim the first review of a code PR, seeded breaks, or the test-system run of a host change.
 - **The test system:** <!-- the deployment agents may use, and what they may run on it; or delete this line -->.
 - **Renovate:** patches, digests and pins merge themselves overnight once every check is green. Minors and majors wait for the owner, who clicks **Update branch** and merges each one on green. One that stays red after a re-run goes to the Renovate sweep.
 - **Follow-ups are tagged with where they land:** a step in Next, their own named trigger, or the sweep (the small cleanup backlog). Before each release, one batch takes the sweep list and fixes or deletes each item. If the list passes 10, the next batch is the sweep.
