@@ -8,7 +8,7 @@ For a session that didn't build the PR. Read [the charter](charter.md), then [AG
 4. **Guessing.** Does it match by name, prefix or shape where it could read the real thing, or guess where it could refuse?
 5. **Control.** Does it refuse something where going on would break nothing and could be undone?
 6. **Text tests.** Does a new or changed test check wording, file names, config shape or CI layout instead of behavior?
-7. **Vacuous tests.** Undo each non-trivial fix and each data or safety guard the PR adds, one at a time: does every test still pass? Name the breaks you seeded and what failed.
+7. **Vacuous tests.** Undo each non-trivial fix and each data or safety guard the PR adds, one at a time: does every test still pass? Name the breaks you seeded and what failed. When CI is green at the head, run the tests the PR touches and your seeded breaks, not the whole suite again.
 8. **Gate moved.** Does it change a required check, the CI job layout, a time limit, or what a check covers?
 9. **Speculative.** Does it build for a user, feature or scale that doesn't exist yet and isn't planned in Next?
 10. **Behavior.** Does a test's expected result, an output, a flag or an API change without the PR's Behavior section listing it?
@@ -20,6 +20,8 @@ For a session that didn't build the PR. Read [the charter](charter.md), then [AG
 
 - **Changes, smallest first:** what must change before you approve, each with file and line and the fix you'd make.
 - **Notes, not send-backs:** your opinions and alternatives, in the style of [AGENTS.md](../AGENTS.md)'s Have an opinion. They never hold up an APPROVE.
+
+An ask only about the PR's description, its wording or its numbers goes under Notes, and the PR is approved: the author fixes it without a re-check. Anything that changes a file is a Change.
 
 A re-review checks that each asked change is done, then reviews only the commits since.
 
